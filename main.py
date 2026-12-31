@@ -96,3 +96,4 @@ def ask_agent(user_message: str):
 if __name__ == "__main__":
     ask_agent("What's the status of order A123?")
     ask_agent("What's the status of order Z999?")
+    ask_agent("What's the status of order E202?")
