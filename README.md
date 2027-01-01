@@ -60,6 +60,27 @@ A tool call allows an AI model to request that an external function be executed.
 - Carrier: DHL
 - ETA: Today by 8 PM
 
+## Actual Tool-Calling Execution
+
+The following output demonstrates how Gemini requests the Python tool, how Python executes it, and how Gemini generates the final answer.
+
+```text
+--- User: What's the status of order A123? ---
+[RAW TOOL CALL] name=lookup_order_status, args={'order_id': 'A123'}
+[PYTHON TOOL RESULT] {'order_id': 'A123', 'status': 'Shipped', 'carrier': 'FedEx', 'eta': 'Tomorrow'}
+[FINAL ANSWER] Order A123 has been shipped via FedEx and is expected to arrive tomorrow.
+
+--- User: What's the status of order Z999? ---
+[RAW TOOL CALL] name=lookup_order_status, args={'order_id': 'Z999'}
+[PYTHON TOOL RESULT] {'order_id': 'Z999', 'error': 'not found'}
+[FINAL ANSWER] Order Z999 could not be found.
+
+--- User: What's the status of order E202? ---
+[RAW TOOL CALL] name=lookup_order_status, args={'order_id': 'E202'}
+[PYTHON TOOL RESULT] {'order_id': 'E202', 'status': 'Out for Delivery', 'carrier': 'DHL', 'eta': 'Today by 8 PM'}
+[FINAL ANSWER] Order E202 is out for delivery via DHL and is expected today by 8 PM.
+```
+
 ## Learning Outcomes
 
 - Defining tools for an AI model
